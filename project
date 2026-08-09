@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f1efe8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    min-height: 560px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  /* LEFT: brand panel */
+  .brand {
+    flex: 1;
+    background: #14161a;
+    color: #ffffff;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-icon i { font-size: 16px; }
+  .logo span { font-weight: 600; font-size: 16px; }
+
+  .brand-message h1 {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+  .brand-message p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    max-width: 320px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 32px;
+  }
+  .stats .num { font-size: 22px; font-weight: 600; }
+  .stats .label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  /* RIGHT: form panel */
+  .form-panel {
+    flex: 1;
+    background: #ffffff;
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .eyebrow { font-size: 12px; color: #a3a199; margin-bottom: 6px; }
+  .title { font-size: 22px; font-weight: 600; margin-bottom: 28px; color: #1a1a1a; }
+
+  label {
+    font-size: 13px;
+    color: #6b6a65;
+    display: block;
+    margin-bottom: 4px;
+  }
+  input[type="email"], input[type="password"] {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #d8d6cd;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+    margin-bottom: 18px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus {
+    border-color: #185fa5;
+    box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.12);
+  }
+
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: -8px 0 22px;
+  }
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #6b6a65;
+  }
+  .remember input { width: 14px; height: 14px; margin: 0; }
+  a.link { color: #185fa5; font-size: 12px; text-decoration: none; }
+
+  .btn-primary {
+    width: 100%;
+    height: 44px;
+    background: #14161a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+  .btn-primary:hover { background: #2a2d33; }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .divider .line { flex: 1; height: 1px; background: #e5e3db; }
+  .divider span { font-size: 12px; color: #a3a199; white-space: nowrap; }
+
+  .oauth-row { display: flex; gap: 10px; }
+  .btn-oauth {
+    flex: 1;
+    height: 42px;
+    background: #ffffff;
+    border: 1px solid #d8d6cd;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #1a1a1a;
+  }
+  .btn-oauth:hover { background: #f7f6f2; }
+
+  .footer-text {
+    text-align: center;
+    font-size: 13px;
+    color: #6b6a65;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 720px) {
+    .wrapper { flex-direction: column; }
+    .brand { min-height: 220px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="brand">
+      <div class="logo">
+        <div class="logo-icon"><i class="ti ti-cube"></i></div>
+        <span>Nexora</span>
+      </div>
+
+      <div class="brand-message">
+        <h1>Kelola operasional bisnis Anda dalam satu platform.</h1>
+        <p>Dipercaya oleh lebih dari 12.000 tim di seluruh dunia untuk memantau performa secara real-time.</p>
+      </div>
+
+      <div class="stats">
+        <div>
+          <div class="num">99.9%</div>
+          <div class="label">Uptime</div>
+        </div>
+        <div>
+          <div class="num">12K+</div>
+          <div class="label">Tim aktif</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <p class="eyebrow">Masuk ke akun</p>
+      <h2 class="title">Selamat datang kembali</h2>
+
+      <form onsubmit="return false;">
+        <label for="email">Email kerja</label>
+        <input type="email" id="email" placeholder="nama@gmail.com" required>
+
+        <label for="password">Kata sandi</label>
+        <input type="password" id="password" placeholder="Masukkan kata sandi" required>
+
+        <div class="row-between">
+          <label class="remember">
+            <input type="checkbox"> Ingat saya
+          </label>
+          <a href="#" class="link">Lupa kata sandi?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Masuk</button>
+      </form>
+
+      <div class="divider">
+        <div class="line"></div>
+        <span>atau lanjutkan dengan</span>
+        <div class="line"></div>
+      </div>
+
+      <div class="oauth-row">
+        <button class="btn-oauth" type="button"><i class="ti ti-brand-google"></i> Google</button>
+        <button class="btn-oauth" type="button"><i class="ti ti-brand-github"></i> GitHub</button>
+      </div>
+
+      <p class="footer-text">Belum punya akun? <a href="#" class="link">Daftar sekarang</a></p>
+    </div>
+
+  </div>
+</body>
+</html>
